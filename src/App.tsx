@@ -1080,6 +1080,37 @@ export default function App() {
     }
   };
 
+  const handleDemoLogin = async (role: 'buyer' | 'agent' | 'officer' | 'admin') => {
+    const emails: Record<string, string> = {
+      buyer: 'buyer@landevo.com',
+      agent: 'agent@landevo.com',
+      officer: 'officer@landevo.com',
+      admin: 'admin@landevo.com',
+    };
+    try {
+      const data = await api.login({ email: emails[role], password: 'demo1234' });
+      const loginUser = data.user || data;
+      localStorage.setItem('nite_auth_token', data.token);
+      localStorage.setItem('nite_user_email', loginUser.email || '');
+      const userRoleStr = (loginUser.role || '').toUpperCase();
+      const mappedRole = userRoleStr === 'LANDS_COMMISSION' ? 'officer' : userRoleStr === 'ADMIN' ? 'admin' : userRoleStr === 'SELLER' ? 'agent' : 'buyer';
+      localStorage.setItem('nite_user_role', mappedRole);
+      const displayUsername = (loginUser.first_name || loginUser.last_name)
+        ? `${loginUser.first_name || ''} ${loginUser.last_name || ''}`.trim()
+        : loginUser.email?.split('@')[0] || 'User';
+      const isAgent = loginUser.is_agent ?? false;
+      const userObj = { ...loginUser, role: mappedRole, username: displayUsername, isAgent };
+      localStorage.setItem('nite_user_is_agent', isAgent ? 'true' : 'false');
+      setCurrentUser(userObj);
+      setSignupIsAgent(isAgent);
+      setActiveRole(mappedRole);
+      setShowAuthScreen(false);
+      await loadData(mappedRole);
+    } catch (err: any) {
+      alert('Demo login failed: ' + (err.message || 'Unknown error'));
+    }
+  };
+
 
 
   const handleLogout = () => {
@@ -1713,18 +1744,39 @@ export default function App() {
                         <p>Access your secure real estate digital wallet & verified property ledger</p>
                       </div>
 
-                      <button type="button" onClick={handleGoogleLogin} className="modern-google-btn">
-                        <svg viewBox="0 0 24 24" className="google-icon">
-                          <path fill="#EA4335" d="M12 5.04c1.66 0 3.2.57 4.38 1.69l3.27-3.27C17.67 1.48 14.99.75 12 .75 7.37.75 3.39 3.42 1.5 7.3l3.86 3C6.27 7.42 8.91 5.04 12 5.04z"/>
-                          <path fill="#4285F4" d="M23.49 12.27c0-.82-.07-1.61-.21-2.37H12v4.51h6.46c-.28 1.47-1.11 2.72-2.36 3.56l3.66 2.84c2.14-1.97 3.37-4.87 3.37-8.54z"/>
-                          <path fill="#FBBC05" d="M5.36 14.7c-.24-.72-.37-1.49-.37-2.3s.13-1.58.37-2.3L1.5 7.1C.54 9.07 0 11.27 0 13.6c0 2.33.54 4.53 1.5 6.5l3.86-3.4z"/>
-                          <path fill="#34A853" d="M12 23.25c3.24 0 5.97-1.07 7.96-2.92l-3.66-2.84c-1.01.68-2.32 1.08-3.8 1.08-3.09 0-5.73-2.38-6.66-5.26l-3.86 3c1.89 3.88 5.87 6.55 10.2 6.55z"/>
-                        </svg>
-                        Sign In with Google
-                      </button>
+                      {/* DEMO QUICK ACCESS */}
+                      <div style={{ marginBottom: '4px' }}>
+                        <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px', textAlign: 'center' }}>
+                          Quick Demo Access
+                        </div>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                          {([
+                            { role: 'buyer' as const,   label: 'Buyer',    icon: '🏠', color: '#2563EB', bg: 'rgba(37,99,235,0.12)',   border: 'rgba(37,99,235,0.3)'   },
+                            { role: 'agent' as const,   label: 'Agent',    icon: '🤝', color: '#059669', bg: 'rgba(5,150,105,0.12)',   border: 'rgba(5,150,105,0.3)'   },
+                            { role: 'officer' as const, label: 'Officer',  icon: '🏛️', color: '#D97706', bg: 'rgba(217,119,6,0.12)',   border: 'rgba(217,119,6,0.3)'   },
+                            { role: 'admin' as const,   label: 'Admin',    icon: '⚙️', color: '#7C3AED', bg: 'rgba(124,58,237,0.12)',  border: 'rgba(124,58,237,0.3)'  },
+                          ]).map(({ role, label, icon, color, bg, border }) => (
+                            <button
+                              key={role}
+                              type="button"
+                              onClick={() => handleDemoLogin(role)}
+                              style={{
+                                display: 'flex', alignItems: 'center', gap: '8px',
+                                padding: '10px 12px', borderRadius: '10px',
+                                background: bg, border: `1px solid ${border}`,
+                                color, fontWeight: 700, fontSize: '0.82rem',
+                                cursor: 'pointer', transition: 'all 0.15s ease',
+                              }}
+                            >
+                              <span style={{ fontSize: '1.05rem' }}>{icon}</span>
+                              {label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
 
                       <div className="modern-divider">
-                        <span>or enter account details</span>
+                        <span>or sign in with credentials</span>
                       </div>
 
                       <div className="modern-input-group">
@@ -1872,15 +1924,9 @@ export default function App() {
                           <span>or register instantly</span>
                         </div>
 
-                        <button type="button" onClick={handleGoogleLogin} className="modern-google-btn">
-                          <svg viewBox="0 0 24 24" className="google-icon">
-                            <path fill="#EA4335" d="M12 5.04c1.66 0 3.2.57 4.38 1.69l3.27-3.27C17.67 1.48 14.99.75 12 .75 7.37.75 3.39 3.42 1.5 7.3l3.86 3C6.27 7.42 8.91 5.04 12 5.04z"/>
-                            <path fill="#4285F4" d="M23.49 12.27c0-.82-.07-1.61-.21-2.37H12v4.51h6.46c-.28 1.47-1.11 2.72-2.36 3.56l3.66 2.84c2.14-1.97 3.37-4.87 3.37-8.54z"/>
-                            <path fill="#FBBC05" d="M5.36 14.7c-.24-.72-.37-1.49-.37-2.3s.13-1.58.37-2.3L1.5 7.1C.54 9.07 0 11.27 0 13.6c0 2.33.54 4.53 1.5 6.5l3.86-3.4z"/>
-                            <path fill="#34A853" d="M12 23.25c3.24 0 5.97-1.07 7.96-2.92l-3.66-2.84c-1.01.68-2.32 1.08-3.8 1.08-3.09 0-5.73-2.38-6.66-5.26l-3.86 3c1.89 3.88 5.87 6.55 10.2 6.55z"/>
-                          </svg>
-                          Sign Up with Google
-                        </button>
+                        <div style={{ textAlign: 'center', fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', padding: '8px 0' }}>
+                          Demo account? Use the <strong style={{ color: 'rgba(255,255,255,0.6)' }}>Sign In</strong> tab for quick role access.
+                        </div>
                       </div>
                     </form>
                   )}
@@ -4349,9 +4395,9 @@ export default function App() {
                     {/* USER PROFILE & LOGOUT */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderTop: sidebarBorder, paddingTop: '20px' }}>
                       <div style={{ background: isDark ? 'rgba(255,255,255,0.03)' : '#F8FAFC', border: sidebarBorder, borderRadius: '12px', padding: '12px 14px' }}>
-                        <div style={{ fontSize: '0.68rem', color: isDark ? '#34D399' : '#059669', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase' }}>REGISTERED BROKER</div>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: themeTextMain, marginTop: '2px' }}>Kwame Mensah</div>
-                        <div style={{ fontSize: '0.7rem', color: themeTextMuted, marginTop: '1px' }}>ID: REG-ACC-9928</div>
+                        <div style={{ fontSize: '0.68rem', color: isDark ? '#34D399' : '#059669', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase' }}>{currentUser?.role === 'officer' ? 'LANDS COMMISSION' : 'OFFICER'}</div>
+                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: themeTextMain, marginTop: '2px' }}>{currentUser ? `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim() || currentUser.username || 'Officer' : 'Officer'}</div>
+                        <div style={{ fontSize: '0.7rem', color: themeTextMuted, marginTop: '1px' }}>{currentUser?.email || 'officer@landevo.com'}</div>
                       </div>
                       <button
                         onClick={handleLogout}
@@ -4438,10 +4484,12 @@ export default function App() {
 
                         {/* USER AVATAR */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingLeft: '8px' }}>
-                          <img src="/images/johnathan_sterling.jpg" alt="Kwame Mensah" style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover' }} />
+                          <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: isDark ? '#1E3A5F' : '#DBEAFE', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem', color: '#2563EB', border: '2px solid #2563EB', flexShrink: 0 }}>
+                            {currentUser ? (currentUser.first_name?.[0] || currentUser.username?.[0] || 'O').toUpperCase() : 'O'}
+                          </div>
                           <div>
-                            <div style={{ fontSize: '0.84rem', fontWeight: 700, color: themeTextMain }}>Kwame Mensah</div>
-                            <div style={{ fontSize: '0.7rem', color: themeTextMuted }}>Registrar</div>
+                            <div style={{ fontSize: '0.84rem', fontWeight: 700, color: themeTextMain }}>{currentUser ? `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim() || currentUser.username : 'Officer'}</div>
+                            <div style={{ fontSize: '0.7rem', color: themeTextMuted }}>Lands Commission</div>
                           </div>
                         </div>
                       </div>
@@ -4833,7 +4881,8 @@ export default function App() {
                           ) : (
                             messages.map(thread => {
                               const isSel = activeThreads.officer === thread.threadId || (!activeThreads.officer && thread === messages[0]);
-                              const ownerName = Object.values(thread.participantNames).find(name => name !== 'Officer Kwame Mensah') || 'Kwame Asante';
+                              const officerFullName = currentUser ? `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim() : 'Officer';
+                              const ownerName = Object.values(thread.participantNames).find(name => name !== officerFullName && !name.toLowerCase().includes('officer')) || Object.values(thread.participantNames)[0] || 'Property Owner';
                               const lastMsg = thread.messages[thread.messages.length - 1]?.text || 'No messages yet';
 
                               return (
@@ -4877,7 +4926,8 @@ export default function App() {
                           }
 
                           const activeThreadObj = messages.find(t => t.threadId === activeThreads.officer) || messages[0];
-                          const ownerName = Object.values(activeThreadObj?.participantNames || {}).find(name => name !== 'Officer Kwame Mensah') || 'Kwame Asante';
+                          const officerFullName2 = currentUser ? `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim() : 'Officer';
+                          const ownerName = Object.values(activeThreadObj?.participantNames || {}).find(name => name !== officerFullName2 && !name.toLowerCase().includes('officer')) || Object.values(activeThreadObj?.participantNames || {})[0] || 'Property Owner';
 
                           return (
                             <>
@@ -4890,7 +4940,8 @@ export default function App() {
 
                               <div style={{ flex: 1, padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '14px', background: isDark ? 'rgba(0,0,0,0.15)' : '#F8FAFC' }}>
                                 {activeThreadObj?.messages.map((m, idx) => {
-                                  const isMe = m.senderName === 'Officer Kwame Mensah';
+                                  const myName = currentUser ? `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim() : '';
+                                  const isMe = myName ? (m.senderName?.includes(myName) || m.sender === String(currentUser?.id)) : m.senderName?.toLowerCase().includes('officer');
                                   return (
                                     <div key={idx} style={{ alignSelf: isMe ? 'flex-end' : 'flex-start', maxWidth: '70%' }}>
                                       <div style={{ fontSize: '0.7rem', color: themeTextMuted, marginBottom: '4px', textAlign: isMe ? 'right' : 'left' }}>{m.senderName}</div>
@@ -4932,29 +4983,64 @@ export default function App() {
           {/* ==========================================
                PORTAL 4: PLATFORM ADMIN (NITE TEAM)
                ========================================== */}
-          {activeRole === 'admin' && (
-            <div className="portal-wrapper active">
-              <div className="dashboard-layout">
-                <aside className="sidebar">
-                  <div>
-                    <div className="sidebar-logo">Landevo Admin</div>
-                    <div className="sidebar-nav">
-                      <div className={`nav-item ${adminTab === 'overview' ? 'active' : ''}`} onClick={() => setAdminTab('overview')}>Overview</div>
-                      <div className={`nav-item ${adminTab === 'agent-verifications' ? 'active' : ''}`} onClick={() => setAdminTab('agent-verifications')}>
-                        Agent Clearances {pendingAdminAgentVerifications.length > 0 && <span className="badge badge-warning" style={{ marginLeft: '6px' }}>{pendingAdminAgentVerifications.length}</span>}
-                      </div>
-                      <div className={`nav-item ${adminTab === 'ledger' ? 'active' : ''}`} onClick={() => setAdminTab('ledger')}>Escrow Ledger</div>
-                      <div className={`nav-item ${adminTab === 'users' ? 'active' : ''}`} onClick={() => setAdminTab('users')}>Manage Users</div>
-                      <div className={`nav-item ${adminTab === 'titles' ? 'active' : ''}`} onClick={() => setAdminTab('titles')}>Registry Database</div>
-                      <div className={`nav-item ${showSettings ? 'active' : ''}`} onClick={() => setShowSettings(true)}>Account Settings</div>
+          {activeRole === 'admin' && (() => {
+            const isAdminDark = portalTheme === 'dark';
+            const adminBg = isAdminDark ? '#0A1120' : '#F1F5F9';
+            const adminSidebarBg = isAdminDark ? '#0B1220' : '#FFFFFF';
+            const adminTextMain = isAdminDark ? '#F8FAFC' : '#0F172A';
+            const adminTextMuted = isAdminDark ? '#94A3B8' : '#64748B';
+            const adminSidebarBorder = isAdminDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #E2E8F0';
+            const adminAccent = '#7C3AED';
+            return (
+            <div style={{ display: 'flex', height: '100vh', width: '100vw', overflow: 'hidden', background: adminBg, color: adminTextMain, fontFamily: "'Inter', system-ui, sans-serif" }}>
+              {/* ADMIN SIDEBAR */}
+              <aside style={{ width: '230px', background: adminSidebarBg, borderRight: adminSidebarBorder, display: 'flex', flexDirection: 'column', padding: '24px 16px', flexShrink: 0, overflowY: 'auto' }}>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '11px', padding: '0 8px', marginBottom: '30px' }}>
+                    <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: adminAccent, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '1rem', flexShrink: 0 }}>🛡️</div>
+                    <div>
+                      <div style={{ fontWeight: 800, fontSize: '0.9rem', color: adminTextMain, letterSpacing: '-0.3px' }}>Platform Admin</div>
+                      <div style={{ fontSize: '0.68rem', color: adminTextMuted }}>NITE · Landevo</div>
                     </div>
                   </div>
-                  <div className="sidebar-footer" style={{ padding: '20px' }}>
-                    <button className="btn btn-danger btn-sm" onClick={handleLogout} style={{ width: '100%', padding: '6px', fontSize: '0.75rem' }}>Log Out</button>
+                  {([
+                    { id: 'overview',             icon: '📊', label: 'Overview' },
+                    { id: 'agent-verifications',  icon: '✅', label: 'Agent Clearances', badge: pendingAdminAgentVerifications.length },
+                    { id: 'ledger',               icon: '💰', label: 'Escrow Ledger' },
+                    { id: 'users',                icon: '👥', label: 'Manage Users' },
+                    { id: 'titles',               icon: '📋', label: 'Registry Database' },
+                  ] as { id: string; icon: string; label: string; badge?: number }[]).map(item => {
+                    const isActive = adminTab === item.id && !showSettings;
+                    return (
+                      <button key={item.id} onClick={() => { setAdminTab(item.id as any); setShowSettings(false); }} style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', padding: '10px 12px', borderRadius: '10px', marginBottom: '4px', border: isActive ? '1px solid rgba(124,58,237,0.3)' : '1px solid transparent', background: isActive ? (isAdminDark ? 'rgba(124,58,237,0.12)' : '#F3EFFF') : 'transparent', color: isActive ? adminAccent : adminTextMuted, fontWeight: isActive ? 700 : 500, fontSize: '0.86rem', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}>
+                        <span style={{ fontSize: '1rem', width: '20px', textAlign: 'center' }}>{item.icon}</span>
+                        <span style={{ flex: 1 }}>{item.label}</span>
+                        {(item.badge ?? 0) > 0 && <span style={{ background: '#F59E0B', color: '#fff', fontSize: '0.68rem', fontWeight: 700, borderRadius: '99px', padding: '1px 7px' }}>{item.badge}</span>}
+                      </button>
+                    );
+                  })}
+                  <button onClick={() => setShowSettings(true)} style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', padding: '10px 12px', borderRadius: '10px', marginBottom: '4px', border: showSettings ? '1px solid rgba(124,58,237,0.3)' : '1px solid transparent', background: showSettings ? (isAdminDark ? 'rgba(124,58,237,0.12)' : '#F3EFFF') : 'transparent', color: showSettings ? adminAccent : adminTextMuted, fontWeight: showSettings ? 700 : 500, fontSize: '0.86rem', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}>
+                    <span style={{ fontSize: '1rem', width: '20px', textAlign: 'center' }}>⚙️</span>
+                    <span>Account Settings</span>
+                  </button>
+                </div>
+                <div style={{ borderTop: adminSidebarBorder, paddingTop: '16px' }}>
+                  <button onClick={() => setPortalTheme(isAdminDark ? 'light' : 'dark')} style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%', padding: '8px 12px', borderRadius: '10px', background: 'transparent', border: '1px solid transparent', color: adminTextMuted, fontWeight: 500, fontSize: '0.82rem', cursor: 'pointer', marginBottom: '8px' }}>
+                    <span>{isAdminDark ? '☀️' : '🌙'}</span>
+                    <span>{isAdminDark ? 'Light Mode' : 'Dark Mode'}</span>
+                  </button>
+                  <div style={{ background: isAdminDark ? 'rgba(255,255,255,0.03)' : '#F8FAFC', borderRadius: '10px', padding: '10px 12px', border: adminSidebarBorder, marginBottom: '8px' }}>
+                    <div style={{ fontSize: '0.68rem', color: adminAccent, fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase' }}>PLATFORM ADMIN</div>
+                    <div style={{ fontSize: '0.84rem', fontWeight: 700, color: adminTextMain, marginTop: '2px' }}>{currentUser ? `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim() || currentUser.username : 'Admin'}</div>
+                    <div style={{ fontSize: '0.7rem', color: adminTextMuted, marginTop: '1px' }}>{currentUser?.email || 'admin@landevo.com'}</div>
                   </div>
-                </aside>
+                  <button onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%', padding: '9px 12px', borderRadius: '10px', background: isAdminDark ? 'rgba(239,68,68,0.08)' : '#FFF5F5', border: '1px solid rgba(239,68,68,0.2)', color: '#EF4444', fontWeight: 600, fontSize: '0.84rem', cursor: 'pointer' }}>
+                    <span>🚪</span><span>Sign Out</span>
+                  </button>
+                </div>
+              </aside>
 
-                <main className="main-content">
+              <main className="main-content" style={{ flex: 1, background: adminBg, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
                   {showSettings && (
                     <div style={{ padding: '24px' }}>
                       <SettingsPage currentUser={currentUser} onNavigateToLogin={handleLogout} />
@@ -5192,10 +5278,10 @@ export default function App() {
                       </div>
                     </div>
                   )}
-                </main>
-              </div>
+              </main>
             </div>
-          )}
+            );
+          })()}
         </div>
       )}
 

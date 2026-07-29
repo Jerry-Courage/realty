@@ -4,6 +4,9 @@ set -e
 # Run Django migrations
 python3 manage.py migrate --run-syncdb
 
+# Seed demo data on first run (skips if users already exist)
+python3 manage.py seed_demo
+
 # Start Django backend on port 8080 in the background
 python3 manage.py runserver 0.0.0.0:8080 &
 DJANGO_PID=$!
