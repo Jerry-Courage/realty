@@ -1,0 +1,1578 @@
+/* ==========================================================
+   BUYER PORTAL - PREMIUM THEME SYSTEM
+   Light and Dark Mode with CSS Custom Property Scoping
+   ========================================================== */
+
+/* ---------- LIGHT THEME (default) ---------- */
+.buyer-portal-light {
+    --bp-bg: #F8FAFC;
+    --bp-surface: #FFFFFF;
+    --bp-surface-2: #F1F5F9;
+    --bp-border: #E2E8F0;
+    --bp-border-subtle: rgba(226, 232, 240, 0.7);
+    --bp-text-primary: #0F172A;
+    --bp-text-secondary: #475569;
+    --bp-text-muted: #94A3B8;
+    --bp-nav-bg: rgba(255, 255, 255, 0.92);
+    --bp-nav-border: rgba(226, 232, 240, 0.8);
+    --bp-nav-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.04);
+    --bp-card-bg: #FFFFFF;
+    --bp-card-border: #E2E8F0;
+    --bp-card-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03);
+    --bp-card-hover-shadow: 0 8px 30px rgba(15, 23, 42, 0.10);
+    --bp-input-bg: #F8FAFC;
+    --bp-input-border: #E2E8F0;
+    --bp-search-bg: rgba(255, 255, 255, 0.98);
+    --bp-hero-overlay: linear-gradient(rgba(15, 23, 42, 0.70), rgba(15, 23, 42, 0.82));
+    --bp-toggle-bg: #F1F5F9;
+    --bp-toggle-hover: #E2E8F0;
+    --bp-toggle-text: #475569;
+    --bp-panel-bg: #FFFFFF;
+    --bp-panel-border: #E2E8F0;
+    --bp-avatar-bg: #EFF6FF;
+    --bp-avatar-color: #2563EB;
+    background-color: var(--bp-bg);
+}
+
+/* ---------- DARK THEME ---------- */
+.buyer-portal-dark {
+    --bp-bg: #0B1220;
+    --bp-surface: #111827;
+    --bp-surface-2: #161F2E;
+    --bp-border: rgba(255, 255, 255, 0.07);
+    --bp-border-subtle: rgba(255, 255, 255, 0.04);
+    --bp-text-primary: #F8FAFC;
+    --bp-text-secondary: #94A3B8;
+    --bp-text-muted: #64748B;
+    --bp-nav-bg: rgba(17, 24, 39, 0.95);
+    --bp-nav-border: rgba(255, 255, 255, 0.06);
+    --bp-nav-shadow: 0 1px 0 rgba(255,255,255,0.04), 0 8px 24px rgba(0,0,0,0.35);
+    --bp-card-bg: #161F2E;
+    --bp-card-border: rgba(255, 255, 255, 0.06);
+    --bp-card-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    --bp-card-hover-shadow: 0 8px 32px rgba(0,0,0,0.55);
+    --bp-input-bg: #111827;
+    --bp-input-border: rgba(255, 255, 255, 0.08);
+    --bp-search-bg: rgba(22, 31, 46, 0.98);
+    --bp-hero-overlay: linear-gradient(rgba(11, 18, 32, 0.82), rgba(11, 18, 32, 0.92));
+    --bp-toggle-bg: rgba(255, 255, 255, 0.06);
+    --bp-toggle-hover: rgba(255, 255, 255, 0.10);
+    --bp-toggle-text: #94A3B8;
+    --bp-panel-bg: #161F2E;
+    --bp-panel-border: rgba(255, 255, 255, 0.06);
+    --bp-avatar-bg: rgba(37, 99, 235, 0.18);
+    --bp-avatar-color: #60A5FA;
+    background-color: var(--bp-bg);
+}
+
+/* ---------- NAV OVERRIDES ---------- */
+.buyer-portal .buyer-nav {
+    background: var(--bp-nav-bg) !important;
+    border-bottom: 1px solid var(--bp-nav-border) !important;
+    box-shadow: var(--bp-nav-shadow) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    height: 64px !important;
+    padding: 0 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    justify-content: space-between !important;
+}
+
+/* Logo */
+.buyer-portal .buyer-nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #2563EB !important;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+    cursor: default;
+}
+
+.buyer-portal .buyer-nav-logo svg {
+    color: #2563EB;
+}
+
+/* Nav links container */
+.buyer-portal .buyer-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    justify-content: center;
+}
+
+/* Individual nav links */
+.buyer-portal .buyer-nav-link {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: var(--bp-text-secondary) !important;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+.buyer-portal .buyer-nav-link svg {
+    opacity: 0.65;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+}
+
+.buyer-portal .buyer-nav-link:hover {
+    color: #2563EB !important;
+    background: rgba(37, 99, 235, 0.07);
+}
+
+.buyer-portal .buyer-nav-link:hover svg {
+    opacity: 1;
+}
+
+.buyer-portal .buyer-nav-link.active {
+    color: #2563EB !important;
+    background: rgba(37, 99, 235, 0.09);
+    font-weight: 600;
+}
+
+.buyer-portal .buyer-nav-link.active svg {
+    opacity: 1;
+}
+
+/* No more underline indicator on dark/light */
+.buyer-portal .buyer-nav-link.active::after {
+    display: none !important;
+}
+
+/* Right side: actions wrapper */
+.buyer-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* Theme toggle */
+.buyer-theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: var(--bp-toggle-bg);
+    color: var(--bp-toggle-text);
+    border: 1px solid var(--bp-border);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.01em;
+    font-family: 'Inter', sans-serif;
+}
+
+.buyer-theme-toggle:hover {
+    background: var(--bp-toggle-hover);
+    color: var(--bp-text-primary);
+    transform: none;
+}
+
+/* Profile area */
+.buyer-nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.buyer-nav-profile:hover {
+    background: var(--bp-toggle-bg);
+}
+
+.buyer-nav-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bp-avatar-bg);
+    color: var(--bp-avatar-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+    border: 1.5px solid var(--bp-border);
+}
+
+.buyer-nav-username {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--bp-text-primary);
+    white-space: nowrap;
+}
+
+.buyer-nav-role {
+    font-size: 0.72rem;
+    color: var(--bp-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 1px;
+}
+
+.buyer-nav-role svg {
+    color: #10B981;
+}
+
+.buyer-nav-profile-info {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .buyer-nav-profile-info {
+        display: block;
+    }
+}
+
+/* Logout button */
+.buyer-logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--bp-text-secondary);
+    border: 1px solid var(--bp-border);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+}
+
+.buyer-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.06);
+    color: #EF4444;
+    border-color: rgba(239, 68, 68, 0.2);
+    transform: none;
+}
+
+/* ---------- BODY CONTENT ---------- */
+.buyer-portal .buyer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 28px;
+}
+
+.buyer-portal h2,
+.buyer-portal h3 {
+    color: var(--bp-text-primary);
+}
+
+/* ---------- HERO ---------- */
+.buyer-portal .buyer-hero {
+    background: var(--bp-hero-overlay), url('/images/luxury_penthouse.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    border-radius: 20px;
+    padding: 90px 40px 70px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Badge registry */
+.buyer-portal .badge-registry-verified {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 20px;
+}
+
+/* ---------- SEARCH ---------- */
+.buyer-portal .buyer-search-wrapper {
+    background: var(--bp-search-bg) !important;
+    border: 1px solid var(--bp-border) !important;
+    border-radius: 14px;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28) !important;
+}
+
+.buyer-portal .search-field {
+    border-right-color: var(--bp-border) !important;
+}
+
+.buyer-portal .search-field select,
+.buyer-portal .search-field input {
+    color: var(--bp-text-primary);
+    background: transparent !important;
+}
+
+/* ---------- PROPERTY CARDS ---------- */
+.buyer-portal .property-card {
+    background: var(--bp-card-bg) !important;
+    border: 1px solid var(--bp-card-border) !important;
+    box-shadow: var(--bp-card-shadow) !important;
+}
+
+.buyer-portal .property-card:hover {
+    box-shadow: var(--bp-card-hover-shadow) !important;
+    border-color: rgba(37, 99, 235, 0.25) !important;
+    transform: translateY(-5px);
+}
+
+.buyer-portal .property-card-title {
+    color: var(--bp-text-primary) !important;
+}
+
+.buyer-portal .property-card-type {
+    background: var(--bp-surface-2) !important;
+    border-color: var(--bp-border) !important;
+    color: var(--bp-text-muted) !important;
+}
+
+.buyer-portal .property-card-details {
+    border-top-color: var(--bp-border) !important;
+}
+
+.buyer-portal .prop-detail-item {
+    color: var(--bp-text-secondary) !important;
+}
+
+.buyer-portal .property-card-location {
+    color: var(--bp-text-secondary) !important;
+}
+
+/* ---------- DASHBOARD PANELS ---------- */
+.buyer-portal .dashboard-panel {
+    background: var(--bp-panel-bg) !important;
+    border: 1px solid var(--bp-panel-border) !important;
+    border-radius: 16px;
+}
+
+/* ---------- TRUST BANNERS ---------- */
+.buyer-portal .trust-banner {
+    background: var(--bp-panel-bg) !important;
+    border: 1px solid var(--bp-border) !important;
+    box-shadow: var(--bp-card-shadow) !important;
+}
+
+.buyer-portal .trust-banner-icon {
+    background: rgba(37, 99, 235, 0.12) !important;
+    color: #2563EB !important;
+    border: 1px solid rgba(37, 99, 235, 0.25) !important;
+}
+
+.buyer-portal .trust-banner-title {
+    color: var(--bp-text-primary) !important;
+    font-weight: 800 !important;
+}
+
+.buyer-portal .trust-banner-text {
+    color: var(--bp-text-secondary) !important;
+}
+
+/* ---------- CATEGORY TABS ---------- */
+.buyer-portal .cat-tab {
+    background: var(--bp-card-bg) !important;
+    border-color: var(--bp-card-border) !important;
+    color: var(--bp-text-secondary) !important;
+}
+
+.buyer-portal .cat-tab:hover {
+    background: var(--bp-surface-2) !important;
+    transform: translateY(-1px);
+}
+
+.buyer-portal .cat-tab.active {
+    background: #2563EB !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+/* ---------- GROWTH REGIONS ---------- */
+.buyer-portal .growth-region {
+    border-bottom-color: var(--bp-border) !important;
+}
+
+.buyer-portal .growth-region strong {
+    color: var(--bp-text-primary) !important;
+}
+
+.buyer-portal .growth-stat {
+    color: var(--bp-text-muted) !important;
+}
+
+/* ---------- CHAT ---------- */
+.buyer-portal .chat-threads-sidebar {
+    background: var(--bp-panel-bg) !important;
+    border-right: 1px solid var(--bp-border) !important;
+}
+
+.buyer-portal .thread-item {
+    border-bottom-color: var(--bp-border) !important;
+}
+
+.buyer-portal .thread-item:hover,
+.buyer-portal .thread-item.active {
+    background: rgba(37, 99, 235, 0.07) !important;
+}
+
+.buyer-portal .thread-title {
+    color: var(--bp-text-primary) !important;
+}
+
+.buyer-portal .thread-preview {
+    color: var(--bp-text-muted) !important;
+}
+
+.buyer-portal .thread-avatar {
+    background: var(--bp-avatar-bg) !important;
+    color: var(--bp-avatar-color) !important;
+}
+
+.buyer-portal .chat-window-pane {
+    background: var(--bp-surface) !important;
+}
+
+.buyer-portal .chat-window-header {
+    border-bottom-color: var(--bp-border) !important;
+    background: var(--bp-surface) !important;
+}
+
+.buyer-portal .chat-input-bar {
+    border-top-color: var(--bp-border) !important;
+    background: var(--bp-surface) !important;
+}
+
+.buyer-portal .chat-input-bar input {
+    background: var(--bp-input-bg) !important;
+    border-color: var(--bp-input-border) !important;
+    color: var(--bp-text-primary) !important;
+}
+
+/* ---------- TABLE ROWS ---------- */
+.buyer-portal table th {
+    color: var(--bp-text-muted) !important;
+}
+
+.buyer-portal table td {
+    color: var(--bp-text-secondary) !important;
+}
+
+.buyer-portal table tr {
+    border-bottom-color: var(--bp-border) !important;
+}
+
+/* ---------- AUTHENTICATION & LANDING PAGE OVERRIDES (LIGHT THEME) ---------- */
+.buyer-portal-light .auth-theme-toggle-wrapper {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 10000;
+}
+
+.buyer-portal-dark .auth-theme-toggle-wrapper {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 10000;
+}
+
+/* Auth screen container */
+.buyer-portal-light .auth-screen.full-screen {
+    background: #F8FAFC !important;
+}
+
+/* Left split background - beautiful clean light blue-gray gradient */
+.buyer-portal-light .auth-hero-split {
+    background: linear-gradient(145deg, #EFF6FF 0%, #E2E8F0 50%, #DBEAFE 100%) !important;
+    border-right: 1px solid #E2E8F0 !important;
+}
+
+.buyer-portal-light .auth-hero-split::before {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%) !important;
+}
+
+.buyer-portal-light .auth-hero-split::after {
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%) !important;
+}
+
+/* Brand badge */
+.buyer-portal-light .auth-brand-badge {
+    color: #0F172A !important;
+}
+
+.buyer-portal-light .auth-brand-badge svg {
+    color: #2563EB !important;
+    filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.3)) !important;
+}
+
+/* Hero Content */
+.buyer-portal-light .auth-hero-content h1 {
+    color: #0F172A !important;
+}
+
+.buyer-portal-light .auth-hero-content p {
+    color: #475569 !important;
+}
+
+/* Stats cards */
+.buyer-portal-light .hero-stat-card {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.buyer-portal-light .hero-stat-card .stat-val {
+    color: #2563EB !important;
+}
+
+.buyer-portal-light .hero-stat-card .stat-lbl {
+    color: #64748B !important;
+}
+
+/* Features */
+.buyer-portal-light .hero-feature-item {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.buyer-portal-light .hero-feature-item .feature-icon {
+    background: rgba(37, 99, 235, 0.1) !important;
+    color: #2563EB !important;
+}
+
+.buyer-portal-light .hero-feature-item strong {
+    color: #0F172A !important;
+}
+
+.buyer-portal-light .hero-feature-item p {
+    color: #475569 !important;
+}
+
+.buyer-portal-light .auth-hero-footer {
+    color: #64748B !important;
+}
+
+/* Right split container */
+.buyer-portal-light .auth-form-split {
+    background: #F1F5F9 !important;
+}
+
+.buyer-portal-light .auth-form-split::before {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%) !important;
+}
+
+/* Form Card */
+.buyer-portal-light .auth-form-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08) !important;
+    backdrop-filter: blur(16px) !important;
+}
+
+/* Tabs */
+.buyer-portal-light .modern-auth-tabs {
+    background: #E2E8F0 !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+.buyer-portal-light .modern-tab-btn {
+    color: #475569 !important;
+}
+
+.buyer-portal-light .modern-tab-btn:hover {
+    color: #0F172A !important;
+}
+
+.buyer-portal-light .modern-tab-btn.active {
+    background: #2563EB !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Form Header */
+.buyer-portal-light .modern-form-header h2,
+.buyer-portal-light .modern-form-header h3 {
+    color: #0F172A !important;
+    text-shadow: none !important;
+}
+
+.buyer-portal-light .modern-form-header p {
+    color: #475569 !important;
+}
+
+/* Buttons */
+.buyer-portal-light .modern-google-btn {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #334155 !important;
+}
+
+.buyer-portal-light .modern-google-btn:hover {
+    background: #F8FAFC !important;
+    border-color: #94A3B8 !important;
+}
+
+.buyer-portal-light .modern-divider {
+    color: #64748B !important;
+}
+
+.buyer-portal-light .modern-divider::before,
+.buyer-portal-light .modern-divider::after {
+    border-bottom: 1px solid #CBD5E1 !important;
+}
+
+/* Input Fields */
+.buyer-portal-light .modern-input-group label {
+    color: #334155 !important;
+}
+
+.buyer-portal-light .modern-input-group input,
+.buyer-portal-light .modern-input-group select,
+.buyer-portal-light .modern-select {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+}
+
+.buyer-portal-light .modern-input-group input::placeholder {
+    color: #94A3B8 !important;
+}
+
+.buyer-portal-light .modern-input-group input:focus,
+.buyer-portal-light .modern-input-group select:focus,
+.buyer-portal-light .modern-select:focus {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+
+.buyer-portal-light .checkbox-label {
+    color: #475569 !important;
+}
+
+.buyer-portal-light .forgot-password {
+    color: #2563EB !important;
+}
+
+.buyer-portal-light .staff-portal-link {
+    color: #475569 !important;
+}
+
+.buyer-portal-light .modern-auth-footer {
+    color: #64748B !important;
+}
+
+.buyer-portal-light .modern-auth-footer a {
+    color: #2563EB !important;
+}
+
+/* Sub-wizard role selection */
+.buyer-portal-light .modern-role-selector {
+    background: #F1F5F9 !important;
+    border: 1px solid #E2E8F0 !important;
+    padding: 4px;
+    border-radius: 12px;
+}
+
+.buyer-portal-light .modern-role-selector .role-btn {
+    background: transparent !important;
+    color: #475569 !important;
+    box-shadow: none !important;
+}
+
+.buyer-portal-light .modern-role-selector .role-btn.active {
+    background: #FFFFFF !important;
+    color: #2563EB !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+.buyer-portal-light .role-helper-note {
+    color: #64748B !important;
+}
+
+.buyer-portal-light .password-strength-text {
+    color: #64748B !important;
+}
+
+/* ==========================================================
+   PREMIUM MODALS & OVERLAYS - LIGHT & DARK THEME OVERRIDES
+   ========================================================== */
+
+/* General modal card structure for alignment/transition */
+.modal-card {
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+}
+
+.modal-overlay.active .modal-card {
+    transform: translateY(0);
+}
+
+.modal-overlay {
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    background: rgba(11, 18, 32, 0.65) !important;
+}
+
+/* ---------- LIGHT THEME MODALS ---------- */
+.buyer-portal-light .modal-card,
+.buyer-portal-light .modal-container {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.15) !important;
+}
+
+.buyer-portal-light .modal-header {
+    background: #F8FAFC !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    padding: 20px 28px !important;
+}
+
+.buyer-portal-light .modal-header h2 {
+    color: #0F172A !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+.buyer-portal-light .modal-header .btn-close,
+.buyer-portal-light .modal-close-btn {
+    background: #F1F5F9 !important;
+    color: #475569 !important;
+    border-radius: 50% !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+}
+
+.buyer-portal-light .modal-header .btn-close:hover,
+.buyer-portal-light .modal-close-btn:hover {
+    background: #E2E8F0 !important;
+    color: #0F172A !important;
+}
+
+.buyer-portal-light .modal-body {
+    background: #FFFFFF !important;
+    padding: 28px !important;
+}
+
+.buyer-portal-light .modal-body p {
+    color: #475569 !important;
+    line-height: 1.6 !important;
+}
+
+/* Modal Inner Panels (Light mode) */
+.buyer-portal-light .modal-body .dashboard-panel {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+    padding: 18px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+}
+
+.buyer-portal-light .modal-body .dashboard-panel h4 {
+    color: #0F172A !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    margin: 0 0 10px 0 !important;
+}
+
+.buyer-portal-light .modal-body .dashboard-panel p {
+    color: #475569 !important;
+    font-size: 0.85rem !important;
+    margin: 4px 0 !important;
+}
+
+.buyer-portal-light .modal-body .dashboard-panel strong {
+    color: #0F172A !important;
+}
+
+.buyer-portal-light .modal-body .dashboard-panel code {
+    background: #E2E8F0 !important;
+    color: #1E3A8A !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    font-family: monospace !important;
+    font-size: 0.82rem !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+/* ---------- DARK THEME MODALS ---------- */
+.buyer-portal-dark .modal-card,
+.buyer-portal-dark .modal-container {
+    background: #111827 !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6) !important;
+}
+
+.buyer-portal-dark .modal-header {
+    background: #161F2E !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    padding: 20px 28px !important;
+}
+
+.buyer-portal-dark .modal-header h2 {
+    color: #F8FAFC !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+.buyer-portal-dark .modal-header .btn-close,
+.buyer-portal-dark .modal-close-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #94A3B8 !important;
+    border-radius: 50% !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+}
+
+.buyer-portal-dark .modal-header .btn-close:hover,
+.buyer-portal-dark .modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
+}
+
+.buyer-portal-dark .modal-body {
+    background: #111827 !important;
+    padding: 28px !important;
+}
+
+.buyer-portal-dark .modal-body p {
+    color: #94A3B8 !important;
+    line-height: 1.6 !important;
+}
+
+/* Modal Inner Panels (Dark mode) */
+.buyer-portal-dark .modal-body .dashboard-panel {
+    background: #161F2E !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 14px !important;
+    padding: 18px !important;
+}
+
+.buyer-portal-dark .modal-body .dashboard-panel h4 {
+    color: #F8FAFC !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    margin: 0 0 10px 0 !important;
+}
+
+.buyer-portal-dark .modal-body .dashboard-panel p {
+    color: #94A3B8 !important;
+    font-size: 0.85rem !important;
+    margin: 4px 0 !important;
+}
+
+.buyer-portal-dark .modal-body .dashboard-panel strong {
+    color: #F8FAFC !important;
+}
+
+.buyer-portal-dark .modal-body .dashboard-panel code {
+    background: rgba(59, 130, 246, 0.15) !important;
+    color: #60A5FA !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    font-family: monospace !important;
+    font-size: 0.82rem !important;
+    border: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Additional grid spacing */
+.prop-detail-grid {
+    gap: 28px !important;
+}
+
+/* ==========================================================
+   DEDICATED PROPERTY DETAIL PAGE
+   ========================================================== */
+.property-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeIn 0.35s ease-out;
+}
+
+.property-detail-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--bp-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: fit-content;
+    text-decoration: none;
+}
+
+.property-detail-back-link:hover {
+    color: #2563EB;
+    transform: translateX(-4px);
+}
+
+/* Breadcrumbs */
+.property-detail-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--bp-text-muted);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.property-detail-breadcrumbs span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Header Row */
+.property-detail-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--bp-border);
+    padding-bottom: 24px;
+}
+
+.property-detail-title-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.property-detail-title-section h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--bp-text-primary);
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.property-detail-location-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: var(--bp-text-secondary);
+    font-weight: 500;
+}
+
+.property-detail-location-row svg {
+    color: #2563EB;
+}
+
+.property-detail-price-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    text-align: right;
+}
+
+.property-detail-price-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #2563EB;
+    line-height: 1;
+}
+
+.property-detail-price-lbl {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--bp-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Two-column layout */
+.property-detail-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (max-width: 960px) {
+    .property-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Image gallery */
+.property-detail-gallery-main {
+    width: 100%;
+    height: 440px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--bp-card-shadow);
+    border: 1px solid var(--bp-border);
+    margin-bottom: 28px;
+    position: relative;
+}
+
+.property-detail-gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.property-detail-gallery-main:hover img {
+    transform: scale(1.015);
+}
+
+.property-detail-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+}
+
+/* Highlights Grid */
+.property-detail-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.property-detail-highlight-card {
+    background: var(--bp-surface);
+    border: 1px solid var(--bp-border);
+    padding: 16px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--bp-card-shadow);
+}
+
+.property-detail-highlight-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--bp-avatar-bg);
+    color: var(--bp-avatar-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.property-detail-highlight-val {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bp-text-primary);
+}
+
+.property-detail-highlight-lbl {
+    font-size: 0.72rem;
+    color: var(--bp-text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* About / Description section */
+.property-detail-about-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--bp-border);
+    margin-bottom: 28px;
+}
+
+.property-detail-about-section h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--bp-text-primary);
+    margin: 0;
+}
+
+.property-detail-about-section p {
+    font-size: 0.98rem;
+    color: var(--bp-text-secondary);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* Map Mockup section */
+.property-detail-map-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.property-detail-map-section h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--bp-text-primary);
+    margin: 0;
+}
+
+.property-detail-map-mockup {
+    width: 100%;
+    height: 280px;
+    border-radius: 20px;
+    background-image: linear-gradient(rgba(241, 245, 249, 0.88), rgba(241, 245, 249, 0.88)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--bp-border);
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--bp-card-shadow);
+}
+
+.buyer-portal-dark .property-detail-map-mockup {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80') !important;
+}
+
+/* Sidebar panel specific style overrides */
+.property-detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.property-detail-sidebar .dashboard-panel {
+    padding: 24px !important;
+    background: var(--bp-panel-bg) !important;
+    border: 1px solid var(--bp-panel-border) !important;
+    border-radius: 20px !important;
+}
+
+.property-detail-sidebar .dashboard-panel h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--bp-text-primary);
+    margin: 0 0 16px 0;
+}
+
+.property-detail-sidebar .dashboard-panel p {
+    margin: 6px 0;
+}
+
+/* Escrow Status indicators inside detail panel */
+.escrow-audit-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.escrow-audit-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--bp-text-secondary);
+}
+
+.escrow-audit-item svg {
+    color: #10B981;
+}
+
+.property-detail-sidebar .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.property-detail-sidebar .btn-group button {
+    padding: 14px 20px !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    font-size: 0.9rem !important;
+}
+
+/* CSS Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.agent-profile-listing-card:hover {
+    border-color: #2563EB !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08) !important;
+}
+
+/* ==========================================================================
+   COMPLETE OVERHAUL: ULTRA-PREMIUM BUYER MESSENGER STYLING
+   ========================================================================== */
+.buyer-portal .chat-layout {
+    display: grid !important;
+    grid-template-columns: 320px 1fr !important;
+    gap: 0 !important;
+    width: 100% !important;
+    height: calc(100vh - 84px) !important;
+    min-height: 520px !important;
+    max-height: none !important;
+    background: var(--bp-panel-bg) !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--bp-border) !important;
+    overflow: hidden !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25) !important;
+}
+
+.buyer-portal .buyer-container-messages {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 8px 16px 16px 16px !important;
+    margin: 0 !important;
+}
+
+/* Sidebar */
+.buyer-portal .chat-threads-sidebar {
+    background: var(--bp-panel-bg) !important;
+    border-right: 1px solid var(--bp-border) !important;
+    padding: 18px 14px !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    height: 100% !important;
+}
+
+.buyer-portal .thread-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 14px 16px !important;
+    border-radius: 16px !important;
+    cursor: pointer !important;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+}
+
+.buyer-portal .thread-item:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    transform: translateX(2px) !important;
+}
+
+.buyer-portal .thread-item.active {
+    background: rgba(37, 99, 235, 0.15) !important;
+    border-color: rgba(37, 99, 235, 0.35) !important;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.1) !important;
+}
+
+.buyer-portal .thread-avatar {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50% !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+    background: var(--bp-avatar-bg) !important;
+    color: var(--bp-avatar-color) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 800 !important;
+    font-size: 1rem !important;
+    border: 2px solid var(--bp-border) !important;
+}
+
+.buyer-portal .thread-avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+.buyer-portal .thread-details {
+    flex-grow: 1 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+}
+
+.buyer-portal .thread-title {
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    color: var(--bp-text-primary) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.buyer-portal .thread-preview {
+    font-size: 0.78rem !important;
+    color: var(--bp-text-muted) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 200px !important;
+    line-height: 1.3 !important;
+}
+
+/* Chat Main Window Pane */
+.buyer-portal .chat-window-pane {
+    background: var(--bp-bg) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+/* Header - FIXED AT TOP */
+.buyer-portal .chat-window-header {
+    padding: 16px 28px !important;
+    border-bottom: 1px solid var(--bp-border) !important;
+    background: var(--bp-panel-bg) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Messages Container - ONLY THIS COMPONENT SCROLLS */
+.buyer-portal .chat-messages-container {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 24px !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+    background: var(--bp-bg) !important;
+}
+
+/* Custom Scrollbars */
+.buyer-portal .chat-messages-container::-webkit-scrollbar,
+.buyer-portal .chat-threads-sidebar::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.buyer-portal .chat-messages-container::-webkit-scrollbar-thumb,
+.buyer-portal .chat-threads-sidebar::-webkit-scrollbar-thumb {
+    background: var(--bp-border) !important;
+    border-radius: 6px !important;
+}
+
+.buyer-portal .chat-messages-container::-webkit-scrollbar-track,
+.buyer-portal .chat-threads-sidebar::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+/* Message Bubbles */
+.buyer-portal .message-bubble {
+    max-width: 62% !important;
+    padding: 14px 20px !important;
+    border-radius: 20px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.buyer-portal .message-bubble.sender {
+    align-self: flex-end !important;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    border-bottom-right-radius: 4px !important;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3) !important;
+    border: none !important;
+}
+
+.buyer-portal .message-bubble.receiver {
+    align-self: flex-start !important;
+    background: var(--bp-panel-bg) !important;
+    color: var(--bp-text-primary) !important;
+    border: 1px solid var(--bp-border) !important;
+    border-bottom-left-radius: 4px !important;
+}
+
+.buyer-portal .message-sender-name {
+    font-size: 0.74rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.buyer-portal .message-bubble.sender .message-sender-name {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.buyer-portal .message-bubble.receiver .message-sender-name {
+    color: #2563EB !important;
+}
+
+.buyer-portal .message-content-text {
+    word-break: break-word !important;
+    font-size: 0.92rem !important;
+}
+
+.buyer-portal .message-timestamp-time {
+    font-size: 0.7rem !important;
+    align-self: flex-end !important;
+    margin-top: 4px !important;
+    font-weight: 500 !important;
+}
+
+.buyer-portal .message-bubble.sender .message-timestamp-time {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.buyer-portal .message-bubble.receiver .message-timestamp-time {
+    color: var(--bp-text-muted) !important;
+}
+
+.online-badge-dot {
+    position: absolute !important;
+    bottom: -1px !important;
+    right: -1px !important;
+    width: 11px !important;
+    height: 11px !important;
+    border-radius: 50% !important;
+    background: #10B981 !important;
+    border: 2px solid var(--bp-panel-bg) !important;
+}
+
+/* Chat Input Bar - PINNED AT THE BOTTOM */
+.buyer-portal .chat-input-bar {
+    padding: 16px 28px !important;
+    border-top: 1px solid var(--bp-border) !important;
+    background: var(--bp-panel-bg) !important;
+    display: flex !important;
+    gap: 14px !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+}
+
+.buyer-portal .chat-input-bar input {
+    flex-grow: 1 !important;
+    background: var(--bp-input-bg) !important;
+    border: 1.5px solid var(--bp-input-border) !important;
+    border-radius: 14px !important;
+    padding: 14px 20px !important;
+    color: var(--bp-text-primary) !important;
+    font-size: 0.92rem !important;
+    outline: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.buyer-portal .chat-input-bar input:focus {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18) !important;
+}
+
+/* Full Viewport Messenger Mode */
+.messages-full-viewport-layout {
+    width: 100vw !important;
+    height: calc(100vh - 64px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+    overflow: hidden !important;
+}
+
+.messages-full-viewport-layout .chat-layout {
+    display: grid !important;
+    grid-template-columns: 320px 1fr !important;
+    gap: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: var(--bp-panel-bg) !important;
+}
+
+/* Escrow Checkout Cards */
+.buyer-portal .escrow-checkout-page {
+    padding-top: 16px !important;
+    margin-top: 0 !important;
+    min-height: auto !important;
+    position: relative !important;
+    top: 0 !important;
+}
+
+.buyer-portal .escrow-checkout-card {
+    background: var(--bp-panel-bg) !important;
+    border: 1px solid var(--bp-border) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--bp-card-shadow) !important;
+}
+
+.buyer-portal .escrow-checkout-card h3,
+.buyer-portal .escrow-checkout-card h4,
+.buyer-portal .escrow-checkout-card label {
+    color: var(--bp-text-primary) !important;
+}
+
+.buyer-portal .escrow-checkout-card p,
+.buyer-portal .escrow-checkout-card span {
+    color: var(--bp-text-secondary) !important;
+}
+
+
+

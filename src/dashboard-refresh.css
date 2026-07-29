@@ -1,0 +1,57 @@
+﻿/* Landevo dashboard refresh */
+:root { --refresh-canvas:#f4f7fc; --refresh-line:#e3eaf5; --refresh-shadow:0 18px 48px rgba(15,35,77,.09); --refresh-radius:18px; }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role='button']:focus-visible { outline:3px solid rgba(59,130,246,.35); outline-offset:3px; }
+
+/* Buyer workspace */
+.buyer-portal { background:radial-gradient(circle at 94% -10%,rgba(37,99,235,.13),transparent 28rem),var(--bp-bg,var(--refresh-canvas)); }
+.buyer-portal .buyer-nav { box-shadow:0 8px 28px rgba(15,35,77,.06); border-bottom-color:rgba(203,213,225,.78)!important; }
+.buyer-portal .buyer-nav-logo { letter-spacing:-.045em; }
+.buyer-portal .buyer-nav-link { border-radius:10px; padding:9px 12px; }
+.buyer-portal .buyer-nav-link.active { box-shadow:0 5px 15px rgba(37,99,235,.13); }
+.buyer-portal .buyer-hero { border-radius:24px!important; overflow:hidden; box-shadow:0 22px 42px rgba(15,35,77,.12); }
+.buyer-portal .buyer-search-wrapper { border:1px solid rgba(255,255,255,.2); box-shadow:0 12px 26px rgba(3,12,32,.18); }
+.buyer-portal .buyer-search-btn,.buyer-portal .buyer-portal-primary-btn { box-shadow:0 10px 20px rgba(37,99,235,.25); }
+.buyer-portal .trust-banner { border-radius:16px; border:1px solid rgba(16,185,129,.18); box-shadow:0 10px 24px rgba(16,185,129,.06); }
+.buyer-portal .category-tabs { background:rgba(226,232,240,.7); padding:4px; border-radius:12px; }
+.buyer-portal .cat-tab { border-radius:9px; }
+.buyer-portal .property-card { border-radius:var(--refresh-radius)!important; border:1px solid var(--bp-border,var(--refresh-line))!important; box-shadow:0 8px 24px rgba(15,35,77,.055)!important; overflow:hidden; }
+.buyer-portal .property-card:hover { transform:translateY(-5px)!important; box-shadow:0 20px 38px rgba(15,35,77,.15)!important; }
+.buyer-portal .property-card-img-wrapper { border-bottom:1px solid var(--bp-border,var(--refresh-line)); }
+.buyer-portal .property-card-badge { box-shadow:0 6px 18px rgba(5,150,105,.2); }
+
+/* Owner, broker, and admin workspaces */
+.agent-portal,.admin-portal { --ap-bg:var(--refresh-canvas); --ap-card-bg:#fff; --ap-card-border:var(--refresh-line); --ap-card-shadow:0 10px 26px rgba(15,35,77,.06); --ap-text-primary:#13203b; --ap-text-secondary:#64748b; --ap-border:var(--refresh-line); background:radial-gradient(circle at 100% 0,rgba(96,165,250,.14),transparent 29rem),var(--refresh-canvas); }
+.agent-portal .dashboard-layout,.admin-portal .dashboard-layout { min-height:100vh; }
+.agent-portal .sidebar,.admin-portal .sidebar { width:272px; padding:26px 18px 20px; color:#dbeafe; background:radial-gradient(circle at 20% 0,rgba(96,165,250,.25),transparent 16rem),linear-gradient(180deg,#102a5a 0%,#0b1734 75%); border-right:0; box-shadow:12px 0 34px rgba(15,35,77,.08); }
+.agent-portal .sidebar-logo,.admin-portal .sidebar-logo { color:#fff; font-size:1.42rem; letter-spacing:-.045em; margin:2px 8px 34px; }
+.agent-portal .sidebar-logo::after,.admin-portal .sidebar-logo::after { content:'Secure property workspace'; display:block; margin-top:6px; color:#93c5fd; font-family:var(--font-body); font-size:.7rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+.agent-portal .nav-item,.admin-portal .nav-item { color:#bfdbfe; padding:12px 14px; border:1px solid transparent; border-radius:12px; }
+.agent-portal .nav-item:hover,.agent-portal .nav-item.active,.admin-portal .nav-item:hover,.admin-portal .nav-item.active { color:#fff; background:linear-gradient(90deg,rgba(59,130,246,.56),rgba(37,99,235,.16)); border-color:rgba(147,197,253,.19); box-shadow:inset 3px 0 0 #60a5fa; }
+.agent-portal .sidebar-footer,.admin-portal .sidebar-footer { border-top-color:rgba(191,219,254,.16); }
+.agent-portal .sidebar-footer>div,.admin-portal .sidebar-footer>div { color:#93c5fd!important; }
+.agent-portal .main-content,.admin-portal .main-content { padding:34px clamp(22px,3vw,46px); background:transparent; }
+.agent-portal .dash-header,.admin-portal .dash-header { margin-bottom:30px; padding-bottom:22px; border-bottom:1px solid var(--refresh-line); }
+.agent-portal .dash-header h2,.admin-portal .dash-header h2 { font-size:clamp(1.7rem,2vw,2.1rem); letter-spacing:-.045em; }
+.agent-portal .metric-card,.admin-portal .metric-card { min-height:146px; border:1px solid var(--refresh-line)!important; border-radius:var(--refresh-radius)!important; box-shadow:var(--refresh-shadow)!important; background:rgba(255,255,255,.94)!important; transition:transform 180ms ease,box-shadow 180ms ease; }
+.agent-portal .metric-card:hover,.admin-portal .metric-card:hover { transform:translateY(-3px); box-shadow:0 20px 40px rgba(15,35,77,.12)!important; }
+.agent-portal .metric-card::before,.admin-portal .metric-card::before { width:5px; border-radius:8px 0 0 8px; }
+.agent-portal .dashboard-panel,.admin-portal .dashboard-panel { border:1px solid var(--refresh-line)!important; border-radius:var(--refresh-radius)!important; box-shadow:var(--refresh-shadow)!important; background:rgba(255,255,255,.95)!important; }
+.agent-portal .dashboard-panel>h3,.admin-portal .dashboard-panel>h3 { font-size:1.08rem; letter-spacing:-.02em; }
+.agent-portal table,.admin-portal table { border:1px solid var(--refresh-line); border-radius:12px; overflow:hidden; }
+.agent-portal th,.admin-portal th { background:#f8faff; color:#51627d; }
+.agent-portal tr:hover td,.admin-portal tr:hover td { background:#f5f8ff; }
+.agent-portal .btn,.admin-portal .btn { border-radius:10px; }
+.agent-portal .btn-primary,.admin-portal .btn-primary { box-shadow:0 8px 16px rgba(37,99,235,.18); }
+.agent-portal input,.agent-portal select,.agent-portal textarea,.admin-portal input,.admin-portal select,.admin-portal textarea { border-color:#d9e2f0; border-radius:10px; background:#fbfdff; }
+
+/* Lands Commission workspace */
+.officer-portal { background:radial-gradient(circle at 100% 0,rgba(16,185,129,.12),transparent 28rem),#f4f7fc!important; }
+.officer-portal>div { background:transparent!important; }
+.officer-portal aside { position:relative; z-index:1; box-shadow:14px 0 36px rgba(15,35,77,.07); }
+.officer-portal aside::after { content:'Audit with confidence'; display:block; margin:22px 8px 0; padding:12px; color:#047857; background:rgba(16,185,129,.09); border:1px solid rgba(16,185,129,.16); border-radius:12px; font-size:.72rem; font-weight:700; text-align:center; }
+.officer-portal main { background:transparent!important; }
+.officer-portal main>div { max-width:1540px; margin-inline:auto; }
+.officer-portal button { border-radius:10px!important; }
+
+@media (max-width:960px) { .agent-portal .sidebar,.admin-portal .sidebar { width:224px; padding-inline:12px; } .agent-portal .main-content,.admin-portal .main-content { padding:24px 18px; } .buyer-portal .buyer-nav-links { gap:2px; } }
+@media (max-width:720px) { .agent-portal .dashboard-layout,.admin-portal .dashboard-layout { display:block; } .agent-portal .sidebar,.admin-portal .sidebar { width:100%; min-height:auto; } .agent-portal .sidebar-nav,.admin-portal .sidebar-nav { flex-direction:row; overflow-x:auto; padding-bottom:2px; } .agent-portal .nav-item,.admin-portal .nav-item { white-space:nowrap; } .officer-portal>div { min-width:860px; } }
