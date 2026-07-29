@@ -746,14 +746,16 @@ export default function App() {
           isAgent: signupRole === 'agent'
         });
       }
+      // Backend returns { token, user: { role, email, ... } }
+      const regUser = regData.user || regData;
       localStorage.setItem('nite_auth_token', regData.token);
-      const userRoleStr = (regData.role || '').toUpperCase();
+      const userRoleStr = (regUser.role || '').toUpperCase();
       const mappedRole = userRoleStr === 'SELLER' ? 'agent' : 'buyer';
       localStorage.setItem('nite_user_role', mappedRole);
-      localStorage.setItem('nite_user_email', regData.email);
+      localStorage.setItem('nite_user_email', regUser.email || '');
       localStorage.setItem('nite_user_is_agent', signupRole === 'agent' ? 'true' : 'false');
-      localStorage.setItem('nite_onboarding_pending_' + regData.email, 'true');
-      setCurrentUser({ ...regData, role: mappedRole, username: regData.email?.split('@')[0] || 'User', isAgent: signupRole === 'agent' });
+      localStorage.setItem('nite_onboarding_pending_' + regUser.email, 'true');
+      setCurrentUser({ ...regUser, role: mappedRole, username: regUser.email?.split('@')[0] || 'User', isAgent: signupRole === 'agent' });
       setActiveRole(mappedRole);
       setSignupIsAgent(signupRole === 'agent');
       setShowOnboardingWizard(true);
@@ -1054,15 +1056,18 @@ export default function App() {
     e.preventDefault();
     try {
       const data = await api.login({ email: loginEmail, password: loginPassword });
+      // Backend returns { token, user: { role, email, ... } }
+      const loginUser = data.user || data;
       localStorage.setItem('nite_auth_token', data.token);
-      localStorage.setItem('nite_user_email', data.email);
-      const userRoleStr = (data.role || '').toUpperCase();
+      localStorage.setItem('nite_user_email', loginUser.email || '');
+      const userRoleStr = (loginUser.role || '').toUpperCase();
       const mappedRole = userRoleStr === 'LANDS_COMMISSION' ? 'officer' : userRoleStr === 'ADMIN' ? 'admin' : userRoleStr === 'SELLER' ? 'agent' : 'buyer';
       localStorage.setItem('nite_user_role', mappedRole);
-      const savedDisplayName = localStorage.getItem('nite_user_display_name');
-      const displayUsername = savedDisplayName || data.first_name ? `${data.first_name || ''} ${data.last_name || ''}`.trim() : data.email?.split('@')[0] || 'User';
-      const isAgent = data.is_agent ?? false;
-      const userObj = { ...data, role: mappedRole, username: displayUsername, isAgent };
+      const displayUsername = (loginUser.first_name || loginUser.last_name)
+        ? `${loginUser.first_name || ''} ${loginUser.last_name || ''}`.trim()
+        : loginUser.email?.split('@')[0] || 'User';
+      const isAgent = loginUser.is_agent ?? false;
+      const userObj = { ...loginUser, role: mappedRole, username: displayUsername, isAgent };
       localStorage.setItem('nite_user_is_agent', isAgent ? 'true' : 'false');
       setCurrentUser(userObj);
       setSignupIsAgent(isAgent);
@@ -1071,38 +1076,7 @@ export default function App() {
       await loadData(mappedRole);
       alert(`Access granted. Welcome back!`);
     } catch (err: any) {
-      const isNetworkError = err.message && (err.message.includes('Failed to fetch') || err.name === 'TypeError');
-      if (isNetworkError) {
-        // Offline fallback handling for demo & staff logins
-        const isOfficer = isStaffLogin || loginEmail.includes('officer') || loginEmail.includes('lands');
-        const isAgent = loginEmail.includes('agent') || loginEmail.includes('broker') || loginEmail.includes('owner');
-        const isBroker = loginEmail.includes('agent') || loginEmail.includes('broker');
-        const isAdmin = loginEmail.includes('admin');
-
-        const mappedRole = isOfficer ? 'officer' : isAdmin ? 'admin' : isAgent ? 'agent' : 'buyer';
-        const userObj = {
-          email: loginEmail,
-          role: mappedRole,
-          username: isOfficer ? currentUser?.username || 'Officer' : isAgent ? currentUser?.username || 'Agent' : currentUser?.username || 'User',
-          first_name: isOfficer ? 'Officer Kwame' : 'Kwame',
-          last_name: isOfficer ? 'Mensah' : 'Asante',
-          token: 'mock-auth-token-2026',
-          isAgent: isBroker
-        };
-
-        localStorage.setItem('nite_auth_token', userObj.token);
-        localStorage.setItem('nite_user_role', mappedRole);
-        localStorage.setItem('nite_user_email', userObj.email);
-        localStorage.setItem('nite_user_is_agent', userObj.isAgent ? 'true' : 'false');
-        setCurrentUser(userObj);
-        setSignupIsAgent(userObj.isAgent);
-        setActiveRole(mappedRole);
-        setShowAuthScreen(false);
-        await loadData(mappedRole);
-        alert(`Staff Access Granted. Welcome ${userObj.username}!`);
-      } else {
-        alert(err.message || 'Authentication failed. Please verify your credentials.');
-      }
+      alert(err.message || 'Authentication failed. Please verify your credentials.');
     }
   };
 
