@@ -35,7 +35,7 @@ const mapProperty = (p: any): Property => ({
   status: (p.status || p.verificationStatus || 'VERIFIED').toLowerCase() === 'approved' || (p.status || '').toLowerCase() === 'verified' ? 'verified' : (p.status || '').toLowerCase() === 'rejected' ? 'rejected' : 'pending',
   deedCode: p.deedCode || p.deed_code || '',
   agentId: String(p.sellerId || p.agent_name || p.agent || ''),
-  agentName: p.agent_name || p.agentName || 'Johnathan Sterling',
+  agentName: p.agent_name || p.agentName || '',
   escrowStatus: (p.escrowStatus || 'none').toLowerCase(),
   payoutStatus: (p.payoutStatus || 'none').toLowerCase(),
   officerNotes: p.officerNotes || p.verificationNotes || '',
@@ -49,9 +49,9 @@ const mapAgent = (a: any): Agent => ({
   status: a.lcStatus === 'APPROVED' && a.adminStatus === 'APPROVED' ? 'verified' : a.lcStatus === 'PENDING' ? 'pending_officer' : a.adminStatus === 'PENDING' ? 'pending_admin' : 'unverified',
   license: a.reacLicenseNumber || a.license || '',
   salesVolume: a.salesVolume || '$0.0',
-  rating: Number(a.rating || 4.9),
-  reviews: Number(a.reviews || 12),
-  experience: a.experience || '3 Years',
+  rating: Number(a.rating || 0),
+  reviews: Number(a.reviews || 0),
+  experience: a.experience || '',
   role: 'Agent',
   email: a.email || '',
   phone: a.phone || '',
@@ -106,15 +106,6 @@ export const api = {
       }
       return await res.json();
     } catch (e: any) {
-      if (e.message && (e.message.includes('Failed to fetch') || e.name === 'TypeError')) {
-        console.warn('Backend server unreachable, proceeding with local session mode');
-        return {
-          id: Date.now(),
-          email: userData.email,
-          role: 'BUYER',
-          token: 'mock-buyer-jwt-token-' + Date.now()
-        };
-      }
       throw e;
     }
   },
@@ -148,15 +139,6 @@ export const api = {
       }
       return await res.json();
     } catch (e: any) {
-      if (e.message && (e.message.includes('Failed to fetch') || e.name === 'TypeError')) {
-        console.warn('Backend server unreachable, proceeding with local session mode');
-        return {
-          id: Date.now(),
-          email: userData.email,
-          role: 'SELLER',
-          token: 'mock-seller-jwt-token-' + Date.now()
-        };
-      }
       throw e;
     }
   },
@@ -180,21 +162,6 @@ export const api = {
       }
       return await res.json();
     } catch (e: any) {
-      if (e.message && (e.message.includes('Failed to fetch') || e.name === 'TypeError')) {
-        console.warn('Backend server unreachable, proceeding with local session mode');
-        const email = (credentials.email || '').toLowerCase();
-        let role = 'BUYER';
-        if (email.includes('seller') || email.includes('agent')) role = 'SELLER';
-        if (email.includes('lc') || email.includes('officer')) role = 'LANDS_COMMISSION';
-        if (email.includes('admin')) role = 'ADMIN';
-
-        return {
-          id: Date.now(),
-          email: credentials.email,
-          role: role,
-          token: 'mock-login-token-' + Date.now()
-        };
-      }
       throw e;
     }
   },
@@ -355,7 +322,9 @@ export const api = {
       const res = await fetch('/api/agents/', { headers: getHeaders() });
       if (!res.ok) return [];
       const data = await res.json();
-      return (data || []).map(mapAgent);
+      // Endpoint returns a single object for agents (own profile) or an array for officers/admins
+      const list = Array.isArray(data) ? data : (data && data.id ? [data] : []);
+      return list.map(mapAgent);
     } catch (e) {
       console.warn('Error fetching agents from backend', e);
       return [];
@@ -518,9 +487,9 @@ export const api = {
       console.warn('Error fetching platform stats', e);
     }
     return {
-      totalEscrowVolume: 2450000,
-      activeProperties: 4,
-      verifiedLandPercentage: 99.8,
+      totalEscrowVolume: 0,
+      activeProperties: 0,
+      verifiedLandPercentage: 0,
       pendingAudits: 0
     };
   },

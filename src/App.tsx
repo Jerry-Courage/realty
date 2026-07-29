@@ -437,47 +437,9 @@ const getPropertyGpsCoordinates = (property: any) => {
 // Preloaded Data (clean state for real dynamic user submissions)
 const INITIAL_PROPERTIES: Property[] = [];
 
-const INITIAL_AGENTS: Agent[] = [
-  {
-    id: 'LC-ACC-99281-ST',
-    name: 'Johnathan Sterling',
-    status: 'verified',
-    license: 'AG-99281-2022',
-    salesVolume: '$42.5M',
-    rating: 4.9,
-    reviews: 124,
-    experience: '12 Years',
-    role: 'Agent',
-    email: 'j.sterling@sterlingrealty.com',
-    phone: '+233 55 921 0044',
-    evidence: ['Business_License.pdf', 'Broker_Registration.pdf']
-  }
-];
+const INITIAL_AGENTS: Agent[] = [];
 
-const INITIAL_MESSAGES: MessageThread[] = [
-  {
-    threadId: 'thread_alex_LC_ACC_99281_ST',
-    participants: ['buyer_alex', 'LC-ACC-99281-ST'],
-    participantNames: {
-      'buyer_alex': 'Jerry Smith',
-      'LC-ACC-99281-ST': 'Johnathan Sterling'
-    },
-    messages: [
-      {
-        sender: 'buyer_alex',
-        senderName: 'Jerry Smith',
-        text: 'Hello Johnathan, I am interested in the Osu Industrial Loft listing. Has the title deed been vetted?',
-        time: '10:24 AM'
-      },
-      {
-        sender: 'LC-ACC-99281-ST',
-        senderName: 'Johnathan Sterling',
-        text: 'Hi Jerry! Yes, that listing has been fully audited. All four boundary coordinates are registered and verified on the blockchain. You can review the Lands Commission status directly on the property page!',
-        time: '10:28 AM'
-      }
-    ]
-  }
-];
+const INITIAL_MESSAGES: MessageThread[] = [];
 
 interface OnboardingWizardProps {
   currentUser: any;
@@ -513,20 +475,9 @@ function OnboardingWizard({ currentUser, signupIsAgent, onComplete }: Onboarding
   const [fullName, setFullName] = useState('');
   const [city, setCity] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
-  
-  // Optional Momo Details
-  const [momoProvider, setMomoProvider] = useState('momo');
-  const [momoNumber, setMomoNumber] = useState('');
   const [loading, setLoading] = useState(false);
 
   const isAgent = signupIsAgent || (currentUser?.username || '').includes('agent');
-
-
-  const momoProviders = [
-    { value: 'momo', label: 'MTN Mobile Money', icon: '🟡' },
-    { value: 'telecel', label: 'Telecel Cash', icon: '🔴' },
-    { value: 'at', label: 'AirtelTigo Money', icon: '🔵' },
-  ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -545,10 +496,7 @@ function OnboardingWizard({ currentUser, signupIsAgent, onComplete }: Onboarding
         await api.updateCurrentUser({
           first_name: firstName,
           last_name: lastName,
-          location: city,
-          momo_number: momoNumber,
-          momo_provider: momoNumber ? momoProvider : '',
-          phone: ''
+          location: city
         });
       }
       if (currentUser?.role === 'agent' && api.applyAgentCredentials) {
@@ -588,22 +536,6 @@ function OnboardingWizard({ currentUser, signupIsAgent, onComplete }: Onboarding
             <p className="ob-panel-sub" style={{ fontSize: '0.92rem', color: '#94A3B8', lineHeight: 1.6, margin: 0 }}>Ghana's cryptographic property registry. Setup your account profile to proceed.</p>
           </div>
 
-          <div className="ob-left-stats" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)', borderRadius: '16px', padding: '16px 20px' }}>
-            <div className="ob-stat">
-              <span className="ob-stat-val" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#F8FAFC' }}>14,820+</span>
-              <span className="ob-stat-lbl" style={{ fontSize: '0.68rem', color: '#94A3B8' }}>Verified Properties</span>
-            </div>
-            <div className="ob-stat-divider" style={{ background: 'rgba(255, 255, 255, 0.06)' }}/>
-            <div className="ob-stat">
-              <span className="ob-stat-val" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#F8FAFC' }}>₵2.4B</span>
-              <span className="ob-stat-lbl" style={{ fontSize: '0.68rem', color: '#94A3B8' }}>Escrow Volume</span>
-            </div>
-            <div className="ob-stat-divider" style={{ background: 'rgba(255, 255, 255, 0.06)' }}/>
-            <div className="ob-stat">
-              <span className="ob-stat-val" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#F8FAFC' }}>99.8%</span>
-              <span className="ob-stat-lbl" style={{ fontSize: '0.68rem', color: '#94A3B8' }}>Uptime SLA</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -718,60 +650,6 @@ function OnboardingWizard({ currentUser, signupIsAgent, onComplete }: Onboarding
                   )}
                 </div>
 
-                {/* Mobile Money (MoMo) Number (Optional) */}
-                <div className="ob-field">
-                  <label>Mobile Money Wallet Number (Optional)</label>
-                  <div className="ob-input-wrap">
-                    <span className="ob-input-icon">
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                    </span>
-                    <input 
-                      type="text" 
-                      placeholder="e.g. 0244 123 456" 
-                      value={momoNumber} 
-                      onChange={e => setMomoNumber(e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                {/* MoMo Provider selector (shown only if MoMo number is entered) */}
-                {momoNumber.trim().length > 0 && (
-                  <div className="ob-field" style={{ marginTop: '12px' }}>
-                    <label>Mobile Money Network Provider</label>
-                    <div className="ob-momo-cards" style={{ marginTop: '6px' }}>
-                      {momoProviders.map(prov => (
-                        <button 
-                          key={prov.value} 
-                          type="button" 
-                          className={`ob-momo-card ${momoProvider === prov.value ? 'active' : ''}`} 
-                          onClick={() => setMomoProvider(prov.value)}
-                          style={{ padding: '8px 12px' }}
-                        >
-                          <span className="ob-momo-icon">{prov.icon}</span>
-                          <span className="ob-momo-label" style={{ fontSize: '0.75rem' }}>{prov.label}</span>
-                          {momoProvider === prov.value && <span className="ob-momo-check">✓</span>}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Notice banner if MoMo is left blank */}
-                {momoNumber.trim().length === 0 && (
-                  <div style={{
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    background: 'rgba(245, 158, 11, 0.1)',
-                    border: '1px solid rgba(245, 158, 11, 0.2)',
-                    color: '#f59e0b',
-                    fontSize: '0.74rem',
-                    lineHeight: '1.4',
-                    marginTop: '16px'
-                  }}>
-                    ⚠️ You can skip Mobile Money setup for now. However, you will need to add a payout/deposit wallet in your Settings page before making or receiving payments.
-                  </div>
-                )}
-
                 <button 
                   type="submit" 
                   className="ob-btn-primary" 
@@ -841,40 +719,6 @@ export default function App() {
 
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [mobileChatView, setMobileChatView] = useState<'list' | 'chat'>('list');
-  const [_liveBlocks, _setLiveBlocks] = useState([
-    { block: '#842,915', desc: 'Accra Cantonments Villa - Title Certified', status: 'verified', time: 'Just now' },
-    { block: '#842,914', desc: 'Kumasi Plot B - Escrow Released', status: 'released', time: '2m ago' },
-    { block: '#842,912', desc: 'East Legon Penthouse - Vetting Completed', status: 'verified', time: '5m ago' },
-  ]);
-
-  useEffect(() => {
-    if (!showAuthScreen) return;
-    const regions = ['Accra', 'Kumasi', 'Tamale', 'Takoradi', 'Tema', 'Koforidua'];
-    const titles = ['Plot C Escrow Established', 'Residential Title Deed Certified', 'Commercial Boundary Vetted', 'Escrow Deposit Held', 'Title Deed Transferred'];
-    const statuses = ['verified', 'released', 'held'];
-    
-    const interval = setInterval(() => {
-      _setLiveBlocks(prev => {
-        const randomBlock = '#' + Math.floor(842916 + Math.random() * 5000);
-        const randomRegion = regions[Math.floor(Math.random() * regions.length)];
-        const randomTitle = titles[Math.floor(Math.random() * titles.length)];
-        const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
-        const newBlock = {
-          block: randomBlock,
-          desc: `${randomRegion} - ${randomTitle}`,
-          status: randomStatus,
-          time: 'Just now'
-        };
-        const updatedPrev = prev.map((b, i) => ({
-          ...b,
-          time: i === 0 ? '1m ago' : `${i + 1}m ago`
-        }));
-        return [newBlock, ...updatedPrev.slice(0, 2)];
-      });
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [showAuthScreen]);
 
   const [signupRole, setSignupRole] = useState<'buyer' | 'seller' | 'agent'>('buyer');
 
@@ -1239,7 +1083,7 @@ export default function App() {
         const userObj = {
           email: loginEmail,
           role: mappedRole,
-          username: isOfficer ? 'Officer Kwame Mensah' : isAgent ? 'Kwame Asante' : 'Alex Smith',
+          username: isOfficer ? currentUser?.username || 'Officer' : isAgent ? currentUser?.username || 'Agent' : currentUser?.username || 'User',
           first_name: isOfficer ? 'Officer Kwame' : 'Kwame',
           last_name: isOfficer ? 'Mensah' : 'Asante',
           token: 'mock-auth-token-2026',
@@ -1774,20 +1618,6 @@ export default function App() {
                 <p>Search audited land titles, transfer property deeds with zero fraud, and execute instant escrow payouts backed by Ghana's Lands Commission.</p>
               </div>
 
-              <div className="auth-hero-stats">
-                <div className="hero-stat-card">
-                  <div className="stat-val">14,820+</div>
-                  <div className="stat-lbl">Verified Land Deeds</div>
-                </div>
-                <div className="hero-stat-card">
-                  <div className="stat-val">₵2.4B</div>
-                  <div className="stat-lbl">Escrow Processed</div>
-                </div>
-                <div className="hero-stat-card">
-                  <div className="stat-val">99.8%</div>
-                  <div className="stat-lbl">Title Integrity</div>
-                </div>
-              </div>
 
               <div className="auth-hero-features">
                 <div className="hero-feature-item">
