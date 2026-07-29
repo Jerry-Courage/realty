@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-#g_msfl$o%f7^i6djp6^5+&e76crgvh+h1!%a@69qrc%z^^-s2
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', '*']
 
 
 # Application definition
@@ -137,6 +137,8 @@ CSRF_TRUSTED_ORIGINS = [
     'http://127.0.0.1:5173',
     'http://localhost:8000',
     'http://127.0.0.1:8000',
+    'https://*.replit.dev',
+    'https://*.repl.co',
 ]
 
 # Allow session cookies cross-origin for dev
