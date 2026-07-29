@@ -63,7 +63,9 @@ class Property(models.Model):
     beds = models.IntegerField(default=0)
     baths = models.IntegerField(default=0)
     desc = models.TextField()
-    image = models.CharField(max_length=255, default='/images/modern_villa.jpg')
+    image = models.CharField(max_length=500, default='/images/modern_villa.jpg')
+    images = models.JSONField(default=list, blank=True)  # list of additional image URLs
+    gps_coordinates = models.JSONField(null=True, blank=True)  # {ne, nw, se, sw} corner coords
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     deed_code = models.CharField(max_length=100, unique=True)
     agent = models.ForeignKey(User, on_delete=models.CASCADE, related_name='listings')
@@ -98,7 +100,7 @@ class Transaction(models.Model):
         ('refund', 'Refund'),
         ('fee', 'Fee'),
     )
-    tx_id = models.CharField(max_length=20, unique=True)
+    tx_id = models.CharField(max_length=50, unique=True)
     buyer_name = models.CharField(max_length=150)
     seller_name = models.CharField(max_length=150)
     prop_title = models.CharField(max_length=150)
@@ -133,6 +135,10 @@ class ActivityFeedItem(models.Model):
     action = models.TextField()
     role = models.CharField(max_length=50)
     time = models.CharField(max_length=50, default='Just now')
+    created_at = models.DateTimeField(auto_now_add=True, null=True)
+
+    class Meta:
+        ordering = ['-created_at']
 
     def __str__(self):
         return f"{self.user_name} ({self.role}) - {self.action[:30]}"

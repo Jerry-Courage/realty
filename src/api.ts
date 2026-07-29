@@ -7,7 +7,8 @@ const getHeaders = (isMultipart = false) => {
   }
   const token = localStorage.getItem('nite_auth_token');
   if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
+    // Django REST Framework TokenAuthentication requires "Token <key>", not "Bearer"
+    headers['Authorization'] = `Token ${token}`;
   }
   return headers;
 };
@@ -509,16 +510,9 @@ export const api = {
   // Admin Stats & Account Directory
   async getPlatformStats() {
     try {
-      const res = await fetch('/api/properties/', { headers: getHeaders() });
+      const res = await fetch('/api/stats/', { headers: getHeaders() });
       if (res.ok) {
-        const props = await res.json();
-        const verified = props.filter((p: any) => p.status === 'verified').length;
-        return {
-          totalEscrowVolume: props.length * 250000,
-          activeProperties: props.length,
-          verifiedLandPercentage: props.length > 0 ? Math.round((verified / props.length) * 100) : 100,
-          pendingAudits: props.filter((p: any) => p.status === 'pending').length
-        };
+        return await res.json();
       }
     } catch (e) {
       console.warn('Error fetching platform stats', e);
@@ -533,16 +527,9 @@ export const api = {
 
   async getAllAccounts() {
     try {
-      const res = await fetch('/api/agents/', { headers: getHeaders() });
+      const res = await fetch('/api/admin/accounts/', { headers: getHeaders() });
       if (res.ok) {
-        const agents = await res.json();
-        return agents.map((a: any) => ({
-          id: a.id,
-          username: a.username,
-          email: a.email,
-          role: 'agent',
-          status: a.status
-        }));
+        return await res.json();
       }
     } catch (e) {
       console.warn('Error fetching all accounts', e);
@@ -575,7 +562,8 @@ export const api = {
       const res = await fetch('/api/messages/send/', {
         method: 'POST',
         headers: getHeaders(),
-        body: JSON.stringify({ threadId, text, recipientId })
+        // Backend expects snake_case field names
+        body: JSON.stringify({ thread_id: threadId, text, peer_id: recipientId })
       });
       if (res.ok) return res.json();
     } catch (e) {
