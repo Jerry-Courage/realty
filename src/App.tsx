@@ -897,7 +897,7 @@ export default function App() {
   // API Driven States
   const [properties, setProperties] = useState<Property[]>(INITIAL_PROPERTIES);
   const [agents, setAgents] = useState<Agent[]>(INITIAL_AGENTS);
-  const [registryDatabase, _setRegistryDatabase] = useState<RegistryRecord[]>([]);
+  const [registryDatabase, setRegistryDatabase] = useState<RegistryRecord[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [activityFeed, setActivityFeed] = useState<ActivityFeedItem[]>([]);
   const [messages, setMessages] = useState<MessageThread[]>(INITIAL_MESSAGES);
@@ -1002,10 +1002,14 @@ export default function App() {
       if (role === 'officer' || role === 'LANDS_COMMISSION') {
         const lcVets = await api.getPendingLcAgentVerifications();
         setPendingLcAgentVerifications(lcVets);
+        const regRecords = await api.getRegistryRecords();
+        setRegistryDatabase(regRecords);
       }
       if (role === 'admin' || role === 'ADMIN') {
         const adminVets = await api.getPendingAdminAgentVerifications();
         setPendingAdminAgentVerifications(adminVets);
+        const regRecords = await api.getRegistryRecords();
+        setRegistryDatabase(regRecords);
       }
 
       if (props.length > 0 && !selectedQueueItemId) {

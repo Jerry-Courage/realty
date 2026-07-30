@@ -526,6 +526,16 @@ export const api = {
     return data;
   },
 
+  async getRegistryRecords() {
+    try {
+      const res = await fetch('/api/registry/', { headers: getHeaders() });
+      if (res.ok) return await res.json();
+    } catch (e) {
+      console.warn('Error fetching registry records', e);
+    }
+    return [];
+  },
+
   async sendMessage(threadId: string, text: string, recipientId?: number) {
     try {
       const res = await fetch('/api/messages/send/', {
