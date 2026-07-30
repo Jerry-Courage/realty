@@ -1025,7 +1025,7 @@ export default function App() {
     api.getCurrentUser().then(user => {
       if (user) {
         const userRoleStr = (user.role || '').toUpperCase();
-        const mappedRole = userRoleStr === 'LANDS_COMMISSION' ? 'officer' : userRoleStr === 'ADMIN' ? 'admin' : userRoleStr === 'SELLER' ? 'agent' : 'buyer';
+        const mappedRole = userRoleStr === 'LANDS_COMMISSION' || userRoleStr === 'OFFICER' ? 'officer' : userRoleStr === 'ADMIN' ? 'admin' : userRoleStr === 'SELLER' || userRoleStr === 'AGENT' ? 'agent' : 'buyer';
         const savedDisplayName = localStorage.getItem('nite_user_display_name');
         const displayUsername = savedDisplayName || user.username || user.email?.split('@')[0] || 'User';
         const isAgent = user.is_agent ?? (localStorage.getItem('nite_user_is_agent') === 'true');
@@ -1065,7 +1065,7 @@ export default function App() {
       localStorage.setItem('nite_auth_token', data.token);
       localStorage.setItem('nite_user_email', loginUser.email || '');
       const userRoleStr = (loginUser.role || '').toUpperCase();
-      const mappedRole = userRoleStr === 'LANDS_COMMISSION' ? 'officer' : userRoleStr === 'ADMIN' ? 'admin' : userRoleStr === 'SELLER' ? 'agent' : 'buyer';
+      const mappedRole = userRoleStr === 'LANDS_COMMISSION' || userRoleStr === 'OFFICER' ? 'officer' : userRoleStr === 'ADMIN' ? 'admin' : userRoleStr === 'SELLER' || userRoleStr === 'AGENT' ? 'agent' : 'buyer';
       localStorage.setItem('nite_user_role', mappedRole);
       const displayUsername = (loginUser.first_name || loginUser.last_name)
         ? `${loginUser.first_name || ''} ${loginUser.last_name || ''}`.trim()
@@ -1097,7 +1097,7 @@ export default function App() {
       localStorage.setItem('nite_auth_token', data.token);
       localStorage.setItem('nite_user_email', loginUser.email || '');
       const userRoleStr = (loginUser.role || '').toUpperCase();
-      const mappedRole = userRoleStr === 'LANDS_COMMISSION' ? 'officer' : userRoleStr === 'ADMIN' ? 'admin' : userRoleStr === 'SELLER' ? 'agent' : 'buyer';
+      const mappedRole = userRoleStr === 'LANDS_COMMISSION' || userRoleStr === 'OFFICER' ? 'officer' : userRoleStr === 'ADMIN' ? 'admin' : userRoleStr === 'SELLER' || userRoleStr === 'AGENT' ? 'agent' : 'buyer';
       localStorage.setItem('nite_user_role', mappedRole);
       const displayUsername = (loginUser.first_name || loginUser.last_name)
         ? `${loginUser.first_name || ''} ${loginUser.last_name || ''}`.trim()
